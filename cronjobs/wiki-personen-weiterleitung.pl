@@ -27,17 +27,19 @@ sub URLDecode {
     return $theURL;
 }
 
-my $USER_AGENT='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.101 Safari/537.36';
+# my $USER_AGENT='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.101 Safari/537.36';
 
 # See the autocheck parameter, which turns all HTTP errors into fatal errors. When you turn autocheck off, you will need to do all error checking yourself.
-my $agent = WWW::Mechanize->new( agent => $USER_AGENT,  autocheck => 0 );
+# my $agent = WWW::Mechanize->new( agent => $USER_AGENT,  autocheck => 0 );
+ my $agent = WWW::Mechanize->new(   autocheck => 0 );
 
 my $PAUSE = 1; # sekunden zwischen zwei seitenabrufen
 
 # https://de.wikipedia.org/wiki/Spezial:Neue_Seiten
 
 # $agent->get("https://de.wikipedia.org/wiki/Spezial:Neue_Seiten");
-$agent->get('https://de.wikipedia.org/w/index.php?title=Spezial:Neue_Seiten&offset=&limit=200');
+# $agent->get('https://de.wikipedia.org/w/index.php?title=Spezial:Neue_Seiten&offset=&limit=200');
+$agent->get('https://de.wikipedia.org/w/index.php?title=Spezial:Neue_Seiten&offset=&limit=1000');
 
 # $agent->current_form();
 
@@ -46,8 +48,10 @@ $agent->get('https://de.wikipedia.org/w/index.php?title=Spezial:Neue_Seiten&offs
 
 my $result = $agent->content;
 # print "RESULT:$result:";
+# exit;
 
-my $file_urllist = '/tmp/wikipedia-urllist-weiterleitung-familienname.txt';
+# my $file_urllist = '/tmp/wikipedia-urllist-weiterleitung-familienname.txt';
+my $file_urllist = 'C:/wikipedia-main/wikipedia-urllist-weiterleitung-familienname.txt';
 my %urllist ;
 if (-e $file_urllist) {
   open (IN, "< $file_urllist") || die ("Cannot open $file_urllist : $! \n");
@@ -108,7 +112,9 @@ for my $link ( @links ) {
 		my $check_url = 'https://de.wikipedia.org/wiki/'.$lastname;
 		# my $orig_url = 'https://de.wikipedia.org/wiki/'.$lemma;
 
-       # sleep($PAUSE);
+
+#m2k 27.11.2026
+        # sleep(1);
 
 		# print "$check_url\n";
        $agent->get( $check_url );
